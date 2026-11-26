@@ -1,0 +1,10 @@
+streamlit
+pymupdf
+chromadb
+sentence-transformers
+langchain-text-splitters
+duckduckgo-search
+python-dotenv
+ollama
+groq
+google-generativeai
