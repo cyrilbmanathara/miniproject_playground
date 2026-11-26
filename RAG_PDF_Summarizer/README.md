@@ -1,6 +1,6 @@
 A learning tool which uses RAG (Retrieval Augmented Generation) to ingest a pdf, and then answer questions, summarise the pdf as a chatbot.
 
-# 📚 Book RAG Chat
+# 📚 RAG PDF Summarizer Chat
 
 Upload a book or textbook PDF, then:
 
@@ -118,6 +118,4 @@ book-rag-chat/
 
 Use [Streamlit Community Cloud](https://share.streamlit.io) or Hugging Face Spaces with the **cloud backend** (Ollama can't run on free hosts). Add your API key as a **secret** in the platform's dashboard, not in the repo.
 
-## License
 
-MIT
