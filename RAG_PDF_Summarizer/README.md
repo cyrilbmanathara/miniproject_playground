@@ -35,6 +35,55 @@ bash start.sh
 
 The first launch creates a virtual environment, installs the dependencies (a few minutes and a few GB, so make sure you have the disk space), and creates your `.env` file. Later launches start in seconds. The app opens in your browser at `http://localhost:8501`. If Streamlit asks for an email on first run, just press Enter.
 
+## Setting up Ollama (for local mode)
+
+Ollama runs the AI model on your own computer, so it's free and needs no API key. Skip this section if you're using the cloud backend (Groq or Gemini).
+
+### 1. Install Ollama
+
+Download the installer for your system from [ollama.com/download](https://ollama.com/download) and run it. On Windows and Mac, Ollama starts in the background automatically and shows an icon in the system tray / menu bar.
+
+### 2. Check that it installed
+
+Open a terminal (Command Prompt on Windows) and run:
+
+```bash
+ollama --version
+```
+
+If it prints a version number, you're set. If you get "not recognized", close and reopen the terminal, or restart your computer.
+
+### 3. Download the two models
+
+```bash
+ollama pull llama3.1
+ollama pull nomic-embed-text
+```
+
+- `llama3.1` is the chat model that writes the answers (about 4-5 GB).
+- `nomic-embed-text` is a small helper model (about 270 MB).
+
+This only needs to be done once. Check that both are there with `ollama list`.
+
+### 4. Make sure `.env` uses Ollama
+
+In your `.env` file, this should be set (it is by default):
+
+```
+LLM_BACKEND=ollama
+```
+
+Then run `start.bat` as usual.
+
+### Requirements and tips
+
+- **Disk space:** about 5 GB for the models, on top of the project's own dependencies.
+- **Memory:** 8 GB of RAM is the minimum, 16 GB is more comfortable. A dedicated GPU makes answers much faster, but it also works on CPU, just more slowly.
+- **Moving the models to another drive:** set an environment variable called `OLLAMA_MODELS` to a folder on that drive (for example `D:\ollama-models`), then restart Ollama *before* pulling the models.
+- **Ollama must be running** while you use the app. If you see a connection error, open the Ollama app, or run `ollama serve` in a separate terminal and leave it open.
+- **Out-of-memory or crash errors:** close other heavy programs, or switch to the cloud backend in the app's sidebar.
+- **Want a lighter model?** Run `ollama pull llama3.2:3b` and set `OLLAMA_MODEL=llama3.2:3b` in `.env`. It's smaller and faster, but its answers are usually less accurate.
+
 ## Choose your LLM backend
 
 Edit `.env` (created automatically on first launch), or switch in the app's sidebar.
