@@ -4,6 +4,13 @@
 
 A Flutter app (Android) that records video or audio and turns the speech into timestamped notes, running fully on the phone with no cloud APIs.
 
+
+<i> Ever felt too bored to sit through a long lecture? Ever wished someone else would summarise it for you and spare you hours of monotony??
+<br>
+Well I did. That's why I made an app just for us "quickly-bored-yet-curious-to-learn" students.
+
+That too it's completely offline (I hate to pay for APIs :)</i>
+
 ## Features
 
 - Record video, or audio only (saved as 16 kHz mono WAV, which is what speech recognition wants)
@@ -13,6 +20,8 @@ A Flutter app (Android) that records video or audio and turns the speech into ti
 - AI overview: a written summary of the whole recording, produced by Gemma 4 E2B running on the phone (`flutter_edge_ai`)
 - Rename recordings and organise them into folders
 - Everything is stored locally on the device
+
+  {heads up though, the first AI summary will take some time as it downloads the language model. There won't be any issue with subsequent summaries. Also the summary feature is aimed at really large videos.}
 
 ## Concepts covered
 
